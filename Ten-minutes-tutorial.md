@@ -84,14 +84,14 @@ Recursive expr = recursive("expr");
 
 Afterward we will write the grammar in the same way of the previous BNF.
 ``` java
-		expr.setGrammar(
-				choice(
-						nonTerminal("hiOperation", sequence(create(expr), aggregate(choice(addOp, subOp)), aggregate(expr))), 		// E ::= E ('+' | '-') E
-						nonTerminal("lowOperation", sequence(create(expr), aggregate(choice(multOp, divOp)), aggregate(expr))),		//     | E ('*' | '/') Edetermin
-						number,																						                //     | Number
-						sequence(lexLParent, expr, lexRParent)											                            //     | '(' E ')'
-				)
-		);
+expr.setGrammar(
+		choice(
+				nonTerminal("hiOperation", sequence(create(expr), aggregate(choice(addOp, subOp)), aggregate(expr))), 		// E ::= E ('+' | '-') E
+				nonTerminal("lowOperation", sequence(create(expr), aggregate(choice(multOp, divOp)), aggregate(expr))),		//     | E ('*' | '/') Edetermin
+				number,																						                //     | Number
+				sequence(lexLParent, expr, lexRParent)											                            //     | '(' E ')'
+		)
+);
 ```
 
 > **Note:** to construct a nonTerminal AST node you will need syntax: `nonTerminal`, `create` and `aggregate`.
