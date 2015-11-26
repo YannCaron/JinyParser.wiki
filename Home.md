@@ -34,7 +34,7 @@ Expr ::= Expr ('+' | '-') Expr # With level of operation
 	   | Number
 	   | '(' Expr ')' # Parenthesis to invert precedence level
 ```
-> Notice that the order of the operator in this expression will determin the precedence level of operators. See [Wikipedia - Order of operations](https://en.wikipedia.org/wiki/Order_of_operations#Programming_languages) and don't forget to invert the sens of the table in **JinyParser**.
+> Notice that the order of the operator in this expression will determin the precedence level of operators. See [Wikipedia - Order of operations](https://en.wikipedia.org/wiki/Order_of_operations#Programming_languages) and don't forget to invert the order of the table in **JinyParser**.
 
 ### First step - Define the Lexem types
 We will now write it in Java with **JinyParser**
