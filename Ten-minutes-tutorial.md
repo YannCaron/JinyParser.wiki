@@ -9,7 +9,7 @@ Afterward we will use visitor to execute it and launch the calculation.
 ## How to
 ### Defining the grammar
 Our grammar will be the following:
-```
+``` bnf
 Digit ::= [0-9]
 Number ::= (Digit)+ # one or more digits
 Expr ::= Expr ('+' | '-') Expr # With level of operation
@@ -30,9 +30,9 @@ public static final LexemType OPERATOR = new LexemType("operator");
 
 > **Note:** The library provides some default lexem types:
 
-> - `LexemType.NONE`,
-> - `LexemType.SYMBOL`,
-> - `LexemType.SEPARATOR`.
+> - `LexemType.NONE`
+> - `LexemType.SYMBOL`
+> - `LexemType.SEPARATOR`
 
 ### Second step - Define the Lexer
 
