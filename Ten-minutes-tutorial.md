@@ -98,16 +98,16 @@ expr.setGrammar(
 > - `create` will put the non-terminal AST to the main stack.
 > - `aggregate` will aggregate to the non-terminal. That's the way the AST tree structure is created. Terminals and Non-terminals are pushed on a stack. When the aggregate node is encountered, the last two nodes are pop from the stack and aggregated together. Afterward, the result is pushed again on the stack.
 
-### Last step - Put visitors
-
-All terminal and non-terminal AST nodes support to have a visitor.
-Visitor are mandatory for all the AST nodes, except for certain aggregated terminals.
-
-** TO BE CONTINUED **
+### Grammar is now ready
 
 Now we will process the grammar. **JinyParser** will apply a semantic analysis, check and transform the grammar to an executable one.
 
 ``` java
 // process
-return expr.process();
+GrammarElement.ProcessedGrammar grammar = expr.process();
+
+// and print
+System.out.println("Grammar tree:");
+System.out.println(grammar.toBnf());
 ```
+
