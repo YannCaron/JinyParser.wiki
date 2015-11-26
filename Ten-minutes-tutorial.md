@@ -61,8 +61,10 @@ In this step we will define the
 
 ``` java
 GrammarElement number = terminal("number", lexNum);
-GrammarElement hiOp = terminal("hiOp", choice(lexAdd, lexSub));
-GrammarElement lowOp = terminal("lowOp", choice(lexMult, lexDiv));
+GrammarElement addOp = terminal("addOp", lexAdd);
+GrammarElement subOp = terminal("minusOp", lexSub);
+GrammarElement multOp = terminal("multOp", lexMult);
+GrammarElement divOp = terminal("divOp", lexDiv);
 ```
 
 The choice grammar node indicates to the parser to choose between several sub grammar expressions.
@@ -82,14 +84,14 @@ Recursive expr = recursive("expr");
 
 Afterward we will write the grammar in the same way of the previous BNF.
 ``` java
-expr.setGrammar(
-		choice(
-				nonTerminal("hiOperation", sequence(create(expr), aggregate(hiOp), aggregate(expr))), 		// E ::= E ('+' | '-') E
-				nonTerminal("lowOperation", sequence(create(expr), aggregate(lowOp), aggregate(expr))),		//     | E ('*' | '/') Edetermin
-                number,																						//     | Number
-                sequence(leftParenthesis, expr, rightParenthesis)											//     | '(' E ')'
-        )
-);
+		expr.setGrammar(
+				choice(
+						nonTerminal("hiOperation", sequence(create(expr), aggregate(choice(addOp, subOp)), aggregate(expr))), 		// E ::= E ('+' | '-') E
+						nonTerminal("lowOperation", sequence(create(expr), aggregate(choice(multOp, divOp)), aggregate(expr))),		//     | E ('*' | '/') Edetermin
+						number,																						                //     | Number
+						sequence(lexLParent, expr, lexRParent)											                            //     | '(' E ')'
+				)
+		);
 ```
 
 > **Note:** to construct a nonTerminal AST node you will need syntax: `nonTerminal`, `create` and `aggregate`.
