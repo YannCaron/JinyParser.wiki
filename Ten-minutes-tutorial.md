@@ -87,7 +87,7 @@ Afterward we will write the grammar in the same way of the previous BNF.
 expr.setGrammar(
 		choice(
 				nonTerminal("hiOperation", sequence(create(expr), aggregate(choice(addOp, subOp)), aggregate(expr))), 		// E ::= E ('+' | '-') E
-				nonTerminal("lowOperation", sequence(create(expr), aggregate(choice(multOp, divOp)), aggregate(expr))),		//     | E ('*' | '/') Edetermin
+				nonTerminal("lowOperation", sequence(create(expr), aggregate(choice(multOp, divOp)), aggregate(expr))),		//     | E ('*' | '/') E
 				number,																						                //     | Number
 				sequence(lexLParent, expr, lexRParent)											                            //     | '(' E ')'
 		)
