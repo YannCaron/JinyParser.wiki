@@ -17,12 +17,12 @@ Expr ::= Expr ('+' | '-') Expr // With level of operation
 	   | Number
 	   | '(' Expr ')' // Parenthesis to invert precedence level
 ```
-> Notice that the order of the operator in this expression will determin the precedence level of operators. See [Wikipedia - Order of operations](https://en.wikipedia.org/wiki/Order_of_operations#Programming_languages) and don't forget to invert the order of the table in **JinyParser**.
+> Notice that the order of the operator in this expression will determine the precedence level of operators. See [Wikipedia - Order of operations](https://en.wikipedia.org/wiki/Order_of_operations#Programming_languages) and don't forget to invert the order of the table in **JinyParser**.
 
 ### First step - Define the Lexem types
 We will now write it in Java with **JinyParser**
 
-Lexem types are needed for distinguish the kind of lexem found in the source code. In a lexer less parser like **JinyParser**, it is not compulsory, however it will be usefull in the future for syntax coloring.
+Lexem types are needed for distinguish the kind of lexem found in the source code. In a lexer less parser like **JinyParser**, it is not compulsory, however it will be useful in the future for syntax coloring.
 ``` java
 public static final LexemType NUMBER = new LexemType("number");
 public static final LexemType OPERATOR = new LexemType("operator");
@@ -49,7 +49,7 @@ LexemCreator lexMult = lexem(OPERATOR, word("*"));
 LexemCreator lexDiv = lexem(OPERATOR, word("/"));
 ```
 
-All lexem are created the same way; `word` will test id the currents characters in the source code are equals to the atempted word.
+All lexem are created the same way; `word` will test id the currents characters in the source code are equals to the attempted word.
 `charIn` will test if the current character is in a range or an enumeration of characters.
 If these tests are OK, a lexem (defined by a type) is created on an internal stack for future use.
 
@@ -75,7 +75,7 @@ This is the last step necessary for parsing.
 Non terminal will product nodes in the resulting AST. That's why they will be the most complicated one (reasonably for sure).
 
 First of all we will create a recursive grammar node.
-It is the only way to gives the ability to the grammar to loop recursivelly to itself
+It is the only way to gives the ability to the grammar to loop recursively to itself
 ``` java
 Recursive expr = recursive("expr");
 ```
@@ -85,23 +85,25 @@ Afterward we will write the grammar in the same way of the previous BNF.
 expr.setGrammar(
 		choice(
 				nonTerminal("hiOperation", sequence(create(expr), aggregate(hiOp), aggregate(expr))), 		// E ::= E ('+' | '-') E
-				nonTerminal("lowOperation", sequence(create(expr), aggregate(lowOp), aggregate(expr))),		//     | E ('*' | '/') E
+				nonTerminal("lowOperation", sequence(create(expr), aggregate(lowOp), aggregate(expr))),		//     | E ('*' | '/') Edetermin
                 number,																						//     | Number
                 sequence(leftParenthesis, expr, rightParenthesis)											//     | '(' E ')'
         )
 );
 ```
 
-> **Note:** to construct a nonTerminal AST node you will need syntaxes: `nonTerminal`, `create` and `aggregate`.
+> **Note:** to construct a nonTerminal AST node you will need syntax: `nonTerminal`, `create` and `aggregate`.
 
-> - `nonTerminal` will create a temporary non-terminal AST node beside the principale AST stack.
-> - `create` will put the non-terminal AST to the principale stack.
+> - `nonTerminal` will create a temporary non-terminal AST node beside the main AST stack.
+> - `create` will put the non-terminal AST to the main stack.
 > - `aggregate` will aggregate to the non-terminal. That's the way the AST tree structure is created. Terminals and Non-terminals are pushed on a stack. When the aggregate node is encountered, the last two nodes are pop from the stack and aggregated together. Afterward, the result is pushed again on the stack.
 
 ### Last step - Put visitors
 
-All non-terminal
+All terminal and non-terminal AST nodes support to have a visitor.
+Visitor are mandatory for all the AST nodes, except for certain aggregated terminals.
 
+** TO BE CONTINUED **
 
 Now we will process the grammar. **JinyParser** will apply a semantic analysis, check and transform the grammar to an executable one.
 
