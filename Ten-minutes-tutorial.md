@@ -9,13 +9,13 @@ Afterward we will use visitor to execute it and launch the calculation.
 ## How to
 ### Defining the grammar
 Our grammar will be the following:
-``` bnf
+``` java
 Digit ::= [0-9]
-Number ::= (Digit)+ # one or more digits
-Expr ::= Expr ('+' | '-') Expr # With level of operation
+Number ::= (Digit)+ // one or more digits
+Expr ::= Expr ('+' | '-') Expr // With level of operation
 	   | Expr ('*' | '/') Expr
 	   | Number
-	   | '(' Expr ')' # Parenthesis to invert precedence level
+	   | '(' Expr ')' // Parenthesis to invert precedence level
 ```
 > Notice that the order of the operator in this expression will determin the precedence level of operators. See [Wikipedia - Order of operations](https://en.wikipedia.org/wiki/Order_of_operations#Programming_languages) and don't forget to invert the order of the table in **JinyParser**.
 
