@@ -111,3 +111,4 @@ System.out.println("Grammar tree:");
 System.out.println(grammar.toBnf());
 ```
 
+To excecut a source code, follow the [Wiki - Visitor](https://github.com/YannCaron/JinyParser/wiki/Visitor) page.
